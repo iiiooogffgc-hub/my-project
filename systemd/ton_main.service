@@ -1,0 +1,19 @@
+[Unit]
+Description=TON Main Bot (purchase flow for users)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/ton_bot
+ExecStart=/root/ton_bot/venv/bin/python -u /root/ton_bot/main_bot.py
+Restart=always
+RestartSec=10
+KillMode=mixed
+KillSignal=SIGINT
+TimeoutStopSec=30
+StandardOutput=append:/root/ton_bot/main_bot.log
+StandardError=append:/root/ton_bot/main_bot.log
+
+[Install]
+WantedBy=multi-user.target

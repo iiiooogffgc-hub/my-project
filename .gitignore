@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.bak
+*.bak.*
+*.stage*.bak
+*.session
+*.session-journal
+queue.json
+tonbot.db
+venv/
+backup_*/

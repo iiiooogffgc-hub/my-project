@@ -1,0 +1,19 @@
+[Unit]
+Description=TON Userbot (Telethon worker for stars_mint_bot)
+After=network-online.target ton_main.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/ton_bot
+ExecStart=/root/ton_bot/venv/bin/python -u /root/ton_bot/userbot.py
+Restart=always
+RestartSec=10
+KillMode=mixed
+KillSignal=SIGINT
+TimeoutStopSec=30
+StandardOutput=append:/root/ton_bot/userbot.log
+StandardError=append:/root/ton_bot/userbot.log
+
+[Install]
+WantedBy=multi-user.target
